@@ -26,7 +26,7 @@ export function Breadcrumb({ parents = [], current, action }: BreadcrumbProps) {
                 href={href}
                 className="flex rounded-sm text-neutral-200 hover:text-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
               >
-                <Arrow icon={icon} textClassName="text-black">
+                <Arrow icon={icon} textClassName="text-black" isCompact>
                   {label}
                 </Arrow>
               </Link>
@@ -44,10 +44,16 @@ export function Breadcrumb({ parents = [], current, action }: BreadcrumbProps) {
   );
 }
 
-type ArrowProps = { icon: IconName; textClassName: string; children: ReactNode };
+type ArrowProps = {
+  icon: IconName;
+  textClassName: string;
+  /** Icon only on phones, so the current page keeps room for its name. */
+  isCompact?: boolean;
+  children: ReactNode;
+};
 
 /** Takes its fill from the parent's text colour. The ends overlap the middle so no seam shows. */
-function Arrow({ icon, textClassName, children }: ArrowProps) {
+function Arrow({ icon, textClassName, isCompact, children }: ArrowProps) {
   return (
     <>
       <svg viewBox="0 0 10 28" aria-hidden className="h-7 w-2.5 shrink-0 fill-current">
@@ -55,8 +61,10 @@ function Arrow({ icon, textClassName, children }: ArrowProps) {
       </svg>
       <span className="-mx-px flex h-7 min-w-0 items-center bg-current px-2 sm:px-3">
         <span className={`flex min-w-0 items-center gap-1.5 ${textClassName}`}>
-          <Icon name={icon} className="hidden size-4 sm:block" />
-          <span className="truncate">{children}</span>
+          <Icon name={icon} className={`size-4 ${isCompact ? "" : "hidden sm:block"}`} />
+          <span className={isCompact ? "sr-only sm:not-sr-only sm:truncate" : "truncate"}>
+            {children}
+          </span>
         </span>
       </span>
       <svg viewBox="0 0 10 28" aria-hidden className="h-7 w-2.5 shrink-0 fill-current">

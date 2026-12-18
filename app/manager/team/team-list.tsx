@@ -42,8 +42,8 @@ export function TeamList({ month, members }: { month: string; members: TeamMembe
         className="flex scroll-mt-18 flex-col gap-3 xl:flex-row xl:items-center xl:justify-between"
       >
         <div className="shrink-0">
-          <h1 className="text-lg font-medium tracking-tight">Employees</h1>
-          <p className="text-sm text-neutral-600">Monthly check-ins for {formatMonth(month)}</p>
+          <h1 className="text-base font-medium tracking-tight sm:text-lg">Employees</h1>
+          <p className="text-xs text-neutral-600 sm:text-sm">Monthly check-ins for {formatMonth(month)}</p>
         </div>
 
         <div className="grid min-w-0 grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:flex-nowrap">

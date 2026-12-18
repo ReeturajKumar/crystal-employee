@@ -25,11 +25,9 @@ export function WriteReviewDialog({ month, pending }: WriteReviewDialogProps) {
   }, []);
 
   // Once saved, the page refreshes without this person in `pending`: that's the cue to close.
+  // The stale ID can stay: with no matching person, the list shows again next time.
   useEffect(() => {
-    if (employeeId && !employee) {
-      dialogRef.current?.close();
-      setEmployeeId("");
-    }
+    if (employeeId && !employee) dialogRef.current?.close();
   }, [employeeId, employee]);
 
   return (
@@ -38,9 +36,9 @@ export function WriteReviewDialog({ month, pending }: WriteReviewDialogProps) {
         type="button"
         aria-haspopup="dialog"
         onClick={() => dialogRef.current?.showModal()}
-        className="flex h-9 cursor-pointer items-center gap-2 rounded-lg bg-black px-4 text-sm font-medium text-white hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+        className="flex h-9 cursor-pointer items-center gap-2 rounded-lg bg-black px-4 text-sm whitespace-nowrap font-medium text-white hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
       >
-        <Icon name="plus" className="size-4" />
+        <Icon name="plus" className="hidden size-4 min-[360px]:block" />
         Write review
       </button>
 
@@ -50,14 +48,14 @@ export function WriteReviewDialog({ month, pending }: WriteReviewDialogProps) {
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
-        className="m-auto w-full max-w-2xl rounded-xl bg-white text-neutral-950 shadow-xl backdrop:bg-black/40"
+        className="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-xl bg-white text-neutral-950 shadow-xl backdrop:bg-black/40"
       >
-        <div className="flex items-center justify-between gap-4 border-b border-neutral-200 px-5 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-neutral-200 px-4 py-3 sm:px-5">
           <h2 id="write-review-title" className="font-medium">
             Write review
           </h2>
           {!employee && (
-            <div className="ml-auto flex h-9 w-56 items-center gap-2 rounded-lg border border-neutral-200 px-2.5">
+            <div className="order-last flex h-9 basis-full items-center sm:order-none sm:ml-auto sm:basis-56 gap-2 rounded-lg border border-neutral-200 px-2.5">
               <Icon name="search" className="size-4 text-neutral-600" />
               <input
                 type="search"
@@ -79,7 +77,7 @@ export function WriteReviewDialog({ month, pending }: WriteReviewDialogProps) {
           </button>
         </div>
 
-        <div className="p-5">
+        <div className="p-4 sm:p-5">
           {employee ? (
             <>
               <div className="flex items-center gap-3">
@@ -117,10 +115,12 @@ export function WriteReviewDialog({ month, pending }: WriteReviewDialogProps) {
                       className="flex w-full cursor-pointer items-center gap-3 px-3 py-2 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-hidden"
                     >
                       <Avatar name={name} />
-                      <span className="mr-auto">{name}</span>
+                      <span className="mr-auto min-w-0 truncate">{name}</span>
                       {latest && (
-                        <span className="text-xs text-neutral-600 tabular-nums">
-                          Last average {latest.average.toFixed(1)}
+                        <span className="shrink-0 text-xs whitespace-nowrap text-neutral-600 tabular-nums">
+                          <span className="hidden sm:inline">Last average </span>
+                          <span className="sm:hidden">Avg </span>
+                          {latest.average.toFixed(1)}
                         </span>
                       )}
                     </button>

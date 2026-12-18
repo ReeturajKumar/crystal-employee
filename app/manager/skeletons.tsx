@@ -10,11 +10,14 @@ function repeat(count: number, render: (index: number) => ReactNode) {
 
 export function SidebarSkeleton() {
   return (
-    <div className="shrink-0 border-b border-neutral-200 p-3 lg:w-60 lg:border-r lg:border-b-0">
-      <Logo className="mx-1 h-8" />
-      <div className="mt-2 flex gap-2 lg:flex-col">
+    <div className="shrink-0 border-b border-neutral-200 px-3 py-2 lg:w-60 lg:p-3 lg:border-r lg:border-b-0">
+      <div className="flex items-center justify-between">
+        <Logo className="mx-1 h-8" />
+        <Skeleton className="size-9 lg:hidden" />
+      </div>
+      <div className="mt-2 hidden flex-col gap-2 lg:flex">
         {repeat(2, (index) => (
-          <Skeleton key={index} className="h-8 w-20 lg:w-full" />
+          <Skeleton key={index} className="h-8 w-full" />
         ))}
       </div>
       <div className="mt-5 hidden space-y-3 lg:block">
@@ -31,10 +34,9 @@ export function SidebarSkeleton() {
 
 export function TopBarSkeleton() {
   return (
-    <div className="sticky top-0 z-10 flex h-14 shrink-0 items-center justify-between border-b border-neutral-200 bg-white px-4">
+    <div className="sticky top-0 z-10 hidden h-14 shrink-0 items-center lg:flex justify-between border-b border-neutral-200 bg-white px-4">
       <Skeleton className="h-5 w-44" />
       <div className="flex items-center gap-2">
-        <Skeleton className="size-9" />
         <Skeleton className="size-9" />
         <Skeleton className="ml-2 hidden h-9 w-48 sm:block" />
       </div>

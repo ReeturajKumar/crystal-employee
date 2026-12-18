@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Avatar } from "@/components/avatar";
 import { ScoreBar } from "@/components/score-bar";
 import { ScoreChange } from "@/components/score-change";
-import { formatMonth } from "@/lib/months";
+import { formatMonth, formatShortMonth } from "@/lib/months";
 import { SCORE_FIELDS } from "@/lib/scores";
 import type { TeamMember } from "@/lib/team";
 
@@ -53,7 +53,7 @@ function TeamRow({ member }: { member: TeamMember }) {
             <p className="hidden text-xs text-neutral-600 @4xl:block">{member.email}</p>
             <p className="text-xs text-neutral-600 @2xl:hidden">
               {latest
-                ? `${latest.average.toFixed(1)} average in ${formatMonth(latest.month)}`
+                ? `${latest.average.toFixed(1)} average · ${formatShortMonth(latest.month)} ${latest.month.slice(0, 4)}`
                 : "No reviews yet"}
             </p>
           </div>

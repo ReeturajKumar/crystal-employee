@@ -18,15 +18,15 @@ export function SidebarNav({ shortcuts }: { shortcuts: string[] }) {
   const current = shortcutOpen ? null : pathname === "/manager" ? "/manager" : "/manager/team";
 
   return (
-    <nav aria-label="Main" className="mt-2 flex flex-wrap gap-0.5 lg:flex-col">
+    <nav aria-label="Main" className="mt-2 flex flex-col gap-0.5">
       {LINKS.map((link) => (
         <Link
           key={link.href}
           href={link.href}
           aria-current={link.href === current ? "page" : undefined}
-          className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black aria-[current=page]:bg-black aria-[current=page]:font-medium aria-[current=page]:text-white lg:gap-2.5"
+          className="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black aria-[current=page]:bg-black aria-[current=page]:font-medium aria-[current=page]:text-white"
         >
-          <Icon name={link.icon} className="hidden size-4 sm:block" />
+          <Icon name={link.icon} className="size-4" />
           {link.label}
         </Link>
       ))}

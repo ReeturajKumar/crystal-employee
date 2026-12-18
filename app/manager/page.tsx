@@ -165,8 +165,9 @@ function SectionHeading({ level, title, description }: SectionHeadingProps) {
   const Heading = level === 1 ? "h1" : "h2";
   return (
     <div>
-      <Heading className="text-lg font-medium tracking-tight">{title}</Heading>
-      <p className="text-sm text-neutral-600">{description}</p>
+      <Heading className="text-base font-medium tracking-tight sm:text-lg">{title}</Heading>
+      {/* Phones skip the description: the cards' own titles say enough there. */}
+      <p className="hidden text-sm text-neutral-600 sm:block">{description}</p>
     </div>
   );
 }
