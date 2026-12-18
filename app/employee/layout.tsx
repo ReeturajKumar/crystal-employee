@@ -1,5 +1,5 @@
-import { RoleLayout } from "@/components/role-layout";
+import { AppShell } from "@/components/app-shell";
 
 export default function EmployeeLayout({ children }: LayoutProps<"/employee">) {
-  return <RoleLayout role="employee">{children}</RoleLayout>;
+  return <AppShell role="employee">{children}</AppShell>;
 }

@@ -22,21 +22,28 @@ export function SkeletonPage({ children }: { children: ReactNode }) {
   );
 }
 
-/** Same shape as a review timeline. */
-export function TimelineSkeleton() {
+/** Same shape as a page or section heading. */
+export function HeadingSkeleton() {
   return (
-    <div className="mt-4 space-y-6">
-      {[1, 2, 3].map((item) => (
-        <div key={item} className="space-y-2">
-          <div className="flex justify-between">
-            <Skeleton className="h-4 w-32" />
-            <Skeleton className="h-4 w-20" />
-          </div>
-          <Skeleton className="h-3 w-full" />
-          <Skeleton className="h-3 w-full" />
-          <Skeleton className="h-3 w-2/3" />
-        </div>
-      ))}
+    <div className="space-y-2 py-1">
+      <Skeleton className="h-5 w-56" />
+      <Skeleton className="h-3 w-72" />
+    </div>
+  );
+}
+
+/** Same shape as `ChartCard`. */
+export function ChartCardSkeleton({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex flex-col rounded-xl border border-neutral-200 p-3">
+      <div className="flex flex-1 flex-col rounded-lg border border-neutral-200 p-2.5">
+        <Skeleton className="h-3 w-24" />
+        <Skeleton className="mt-2 h-6 w-12" />
+        <Skeleton className="mt-2 h-3 w-20" />
+        <div className="mt-auto pt-3">{children}</div>
+      </div>
+      <Skeleton className="mt-3 h-4 w-32" />
+      <Skeleton className="mt-2 h-3 w-48" />
     </div>
   );
 }

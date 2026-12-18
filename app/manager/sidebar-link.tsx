@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
+import { SHORTCUT_LINK_CLASSES } from "@/components/nav-styles";
 
 /** The open page as a shortcut's href would spell it. */
 export function useShortcutHref() {
@@ -19,7 +20,7 @@ export function SidebarLink({ href, children }: { href: string; children: ReactN
     <Link
       href={href}
       aria-current={href === current ? "true" : undefined}
-      className="flex items-center gap-2.5 rounded-lg px-2.5 py-1 text-sm hover:bg-neutral-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black aria-[current=true]:bg-neutral-100 aria-[current=true]:font-medium"
+      className={SHORTCUT_LINK_CLASSES}
     >
       {children}
     </Link>

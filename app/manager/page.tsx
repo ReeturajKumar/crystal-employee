@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ChartCard } from "@/app/manager/chart-card";
+import { ChartCard } from "@/components/chart-card";
 import { DASHBOARD_CRUMB } from "@/app/manager/crumbs";
 import { MonthSelect } from "@/app/manager/month-select";
 import { DashboardSkeleton } from "@/app/manager/skeletons";
@@ -12,9 +12,10 @@ import {
   TeamMap,
   TeamworkSpread,
 } from "@/app/manager/team-charts";
-import { TrendChart } from "@/app/manager/trend-chart";
+import { TrendChart } from "@/components/trend-chart";
 import { WriteReviewDialog } from "@/app/manager/write-review-dialog";
 import { Breadcrumb } from "@/components/breadcrumb";
+import { SectionHeading } from "@/components/section-heading";
 import { getLevel, LEVELS } from "@/lib/levels";
 import { formatMonth } from "@/lib/months";
 import type { Review } from "@/lib/reviews";
@@ -156,19 +157,6 @@ async function Dashboard({ searchParams }: Pick<PageProps<"/manager">, "searchPa
         )}
       </div>
     </>
-  );
-}
-
-type SectionHeadingProps = { level: 1 | 2; title: string; description: string };
-
-function SectionHeading({ level, title, description }: SectionHeadingProps) {
-  const Heading = level === 1 ? "h1" : "h2";
-  return (
-    <div>
-      <Heading className="text-base font-medium tracking-tight sm:text-lg">{title}</Heading>
-      {/* Phones skip the description: the cards' own titles say enough there. */}
-      <p className="hidden text-sm text-neutral-600 sm:block">{description}</p>
-    </div>
   );
 }
 

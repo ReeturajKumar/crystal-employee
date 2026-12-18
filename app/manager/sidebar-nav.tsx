@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useShortcutHref } from "@/app/manager/sidebar-link";
 import { Icon, type IconName } from "@/components/icon";
+import { NAV_LINK_CLASSES } from "@/components/nav-styles";
 
 const LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/manager", label: "Dashboard", icon: "dashboard" },
@@ -24,7 +25,7 @@ export function SidebarNav({ shortcuts }: { shortcuts: string[] }) {
           key={link.href}
           href={link.href}
           aria-current={link.href === current ? "page" : undefined}
-          className="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black aria-[current=page]:bg-black aria-[current=page]:font-medium aria-[current=page]:text-white"
+          className={NAV_LINK_CLASSES}
         >
           <Icon name={link.icon} className="size-4" />
           {link.label}

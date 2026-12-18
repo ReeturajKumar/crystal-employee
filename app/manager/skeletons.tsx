@@ -1,47 +1,15 @@
 import type { ReactNode } from "react";
 import { DASHBOARD_CRUMB, EMPLOYEES_CRUMB } from "@/app/manager/crumbs";
 import { Breadcrumb } from "@/components/breadcrumb";
-import { Logo } from "@/components/logo";
-import { Skeleton, SkeletonPage } from "@/components/skeleton";
+import {
+  ChartCardSkeleton,
+  HeadingSkeleton,
+  Skeleton,
+  SkeletonPage,
+} from "@/components/skeleton";
 
 function repeat(count: number, render: (index: number) => ReactNode) {
   return Array.from({ length: count }, (_, index) => render(index));
-}
-
-export function SidebarSkeleton() {
-  return (
-    <div className="shrink-0 border-b border-neutral-200 px-3 py-2 lg:w-60 lg:p-3 lg:border-r lg:border-b-0">
-      <div className="flex items-center justify-between">
-        <Logo className="mx-1 h-8" />
-        <Skeleton className="size-9 lg:hidden" />
-      </div>
-      <div className="mt-2 hidden flex-col gap-2 lg:flex">
-        {repeat(2, (index) => (
-          <Skeleton key={index} className="h-8 w-full" />
-        ))}
-      </div>
-      <div className="mt-5 hidden space-y-3 lg:block">
-        {repeat(7, (index) => (
-          <div key={index} className="flex items-center gap-2.5 px-2.5">
-            <Skeleton className="size-6" />
-            <Skeleton className="h-3 flex-1" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function TopBarSkeleton() {
-  return (
-    <div className="sticky top-0 z-10 hidden h-14 shrink-0 items-center lg:flex justify-between border-b border-neutral-200 bg-white px-4">
-      <Skeleton className="h-5 w-44" />
-      <div className="flex items-center gap-2">
-        <Skeleton className="size-9" />
-        <Skeleton className="ml-2 hidden h-9 w-48 sm:block" />
-      </div>
-    </div>
-  );
 }
 
 export function DashboardSkeleton() {
@@ -110,30 +78,6 @@ export function DashboardSkeleton() {
         </ChartCardSkeleton>
       </div>
     </SkeletonPage>
-  );
-}
-
-function HeadingSkeleton() {
-  return (
-    <div className="space-y-2 py-1">
-      <Skeleton className="h-5 w-56" />
-      <Skeleton className="h-3 w-72" />
-    </div>
-  );
-}
-
-function ChartCardSkeleton({ children }: { children: ReactNode }) {
-  return (
-    <div className="flex flex-col rounded-xl border border-neutral-200 p-3">
-      <div className="flex flex-1 flex-col rounded-lg border border-neutral-200 p-2.5">
-        <Skeleton className="h-3 w-24" />
-        <Skeleton className="mt-2 h-6 w-12" />
-        <Skeleton className="mt-2 h-3 w-20" />
-        <div className="mt-auto pt-3">{children}</div>
-      </div>
-      <Skeleton className="mt-3 h-4 w-32" />
-      <Skeleton className="mt-2 h-3 w-48" />
-    </div>
   );
 }
 
