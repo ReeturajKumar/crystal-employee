@@ -8,6 +8,7 @@ import { ReviewForm } from "@/app/manager/[employeeId]/review-form";
 import { ReviewSkeleton } from "@/app/manager/skeletons";
 import { Avatar } from "@/components/avatar";
 import { Breadcrumb } from "@/components/breadcrumb";
+import { Icon } from "@/components/icon";
 import { ReviewTimeline } from "@/components/review-timeline";
 import { ScoreChange } from "@/components/score-change";
 import { formatMonth, getCurrentMonth } from "@/lib/months";
@@ -76,16 +77,18 @@ async function EmployeeReview({
         </div>
 
         <div aria-live="polite" className="border-t border-neutral-200 p-4">
-          <h2 className="text-sm font-semibold">{formatMonth(month)} review</h2>
           {isDone ? (
-            <ReviewDone employeeId={employee.id} />
+            <ReviewDone employee={employee} review={latest} />
           ) : (
-            <ReviewForm
-              key={`${employee.id}-${month}`}
-              employeeId={employee.id}
-              month={month}
-              lastScores={latest}
-            />
+            <>
+              <h2 className="text-sm font-semibold">{formatMonth(month)} review</h2>
+              <ReviewForm
+                key={`${employee.id}-${month}`}
+                employeeId={employee.id}
+                month={month}
+                lastScores={latest}
+              />
+            </>
           )}
         </div>
       </section>
@@ -127,26 +130,48 @@ function LatestScores({ latest, previous }: { latest: Review; previous?: Review 
   );
 }
 
-async function ReviewDone({ employeeId }: { employeeId: string }) {
+type ReviewDoneProps = { employee: { id: string; name: string }; review: Review };
+
+async function ReviewDone({ employee, review }: ReviewDoneProps) {
   const { members } = await getTeam();
   // Continue down the list from this employee, then wrap around to the top.
-  const position = members.findIndex((member) => member.id === employeeId);
+  const position = members.findIndex((member) => member.id === employee.id);
   const next = [...members.slice(position + 1), ...members.slice(0, position)].find(
     (member) => !member.isDone,
   );
 
   return (
-    <div className="mt-3">
-      <p className="font-medium text-black">✓ This review is saved</p>
-      <p className="mt-1 text-sm text-neutral-700">
-        {next ? "You can continue with the next person." : "Everyone is reviewed this month."}
-      </p>
-      <Link
-        href={next ? `/manager/${next.id}` : "/manager/team"}
-        className="mt-4 inline-block rounded-lg bg-black px-4 py-2.5 text-sm font-medium text-white hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-      >
-        {next ? `Review ${next.name}` : "Back to all employees"}
-      </Link>
+    <div className="space-y-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3">
+          <span className="flex size-10 items-center justify-center rounded-full bg-black text-white">
+            <Icon name="check" className="size-5" />
+          </span>
+          <div>
+            <h2 className="text-sm font-semibold">
+              {formatMonth(review.review_month)} review saved
+            </h2>
+            <p className="text-sm text-neutral-600">
+              {employee.name.split(" ")[0]} can now read it.
+              {!next && " Everyone is reviewed this month."}
+            </p>
+          </div>
+        </div>
+        <Link
+          href={next ? `/manager/${next.id}` : "/manager/team"}
+          className="flex h-9 shrink-0 items-center justify-center gap-2 rounded-lg bg-black px-4 text-sm font-medium text-white hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+        >
+          {next ? `Next: ${next.name}` : "Back to all employees"}
+          <Icon name="arrowRight" className="size-4" />
+        </Link>
+      </div>
+
+      <figure className="rounded-lg bg-neutral-50 p-4">
+        <figcaption className="text-xs font-medium text-neutral-600">Your comment</figcaption>
+        <blockquote className="mt-1.5 text-sm whitespace-pre-line text-neutral-900">
+          {review.comment}
+        </blockquote>
+      </figure>
     </div>
   );
 }

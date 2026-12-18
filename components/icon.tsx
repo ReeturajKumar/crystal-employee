@@ -13,6 +13,7 @@ const PATHS = {
   plus: "M12 5v14M5 12h14",
   close: "M6 6l12 12M18 6L6 18",
   chevronDown: "M6 9l6 6 6-6",
+  arrowRight: "M5 12h14M13 6l6 6-6 6",
 };
 
 export type IconName = keyof typeof PATHS;

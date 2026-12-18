@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { SidebarLink } from "@/app/manager/sidebar-link";
 import { SidebarNav } from "@/app/manager/sidebar-nav";
-import { SidebarSearch } from "@/app/manager/sidebar-search";
 import { Avatar } from "@/components/avatar";
 import { Icon, type IconName } from "@/components/icon";
 import { Logo } from "@/components/logo";
@@ -23,7 +22,6 @@ const headingClasses = "mt-3 mb-1 px-2.5 text-xs tracking-wide text-neutral-500 
 export async function Sidebar() {
   await requireUser("manager");
   const { members } = await getTeam();
-  const pendingCount = members.filter((member) => !member.isDone).length;
   const dropped = members.filter(hasDropped).slice(0, MAX_DROPPED);
 
   return (
@@ -34,8 +32,12 @@ export async function Sidebar() {
       >
         <Logo className="h-8" />
       </Link>
-      <SidebarSearch />
-      <SidebarNav pendingCount={pendingCount} />
+      <SidebarNav
+        shortcuts={[
+          ...dropped.map((member) => `/manager/${member.id}`),
+          ...SCORE_FIELDS.map((field) => `/manager/team?sort=${field.key}`),
+        ]}
+      />
 
       <div className="hidden lg:block">
         {dropped.length > 0 && (

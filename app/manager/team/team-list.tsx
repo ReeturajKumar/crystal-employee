@@ -135,7 +135,7 @@ function SearchBox({ search }: { search: string }) {
   }, [search]);
 
   return (
-    <div className="col-span-2 flex h-9 min-w-0 items-center gap-2 rounded-lg border border-neutral-200 px-2.5 focus-within:border-black sm:w-48 sm:flex-auto xl:flex-initial">
+    <div className="col-span-2 flex h-9 min-w-0 items-center gap-2 rounded-lg border border-neutral-200 px-2.5 sm:w-48 sm:flex-auto xl:flex-initial">
       <Icon name="search" className="size-4 text-neutral-600" />
       <input
         ref={inputRef}

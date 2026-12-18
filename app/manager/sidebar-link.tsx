@@ -4,11 +4,16 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
 
-/** A shortcut below the main menu. Highlighted while its page or sorting is open. */
-export function SidebarLink({ href, children }: { href: string; children: ReactNode }) {
+/** The open page as a shortcut's href would spell it. */
+export function useShortcutHref() {
   const pathname = usePathname();
   const sort = useSearchParams().get("sort");
-  const current = sort ? `${pathname}?sort=${sort}` : pathname;
+  return sort ? `${pathname}?sort=${sort}` : pathname;
+}
+
+/** A shortcut below the main menu. Highlighted while its page or sorting is open. */
+export function SidebarLink({ href, children }: { href: string; children: ReactNode }) {
+  const current = useShortcutHref();
 
   return (
     <Link

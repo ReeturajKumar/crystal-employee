@@ -14,6 +14,8 @@ type BreadcrumbProps = {
 
 /** A row of arrows, one per level. The current page is the black one. */
 export function Breadcrumb({ parents = [], current, action }: BreadcrumbProps) {
+  // A top-level page has nowhere to go back to, so it gets no trail.
+  if (parents.length === 0) return action ? <div className="mb-2 flex justify-end">{action}</div> : null;
   return (
     <div className="mb-2 flex items-center justify-between gap-3">
       <nav aria-label="Breadcrumb" className="min-w-0">

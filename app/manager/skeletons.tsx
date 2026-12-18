@@ -12,9 +12,8 @@ export function SidebarSkeleton() {
   return (
     <div className="shrink-0 border-b border-neutral-200 p-3 lg:w-60 lg:border-r lg:border-b-0">
       <Logo className="mx-1 h-8" />
-      <Skeleton className="mt-3 hidden h-8 lg:block" />
       <div className="mt-2 flex gap-2 lg:flex-col">
-        {repeat(4, (index) => (
+        {repeat(2, (index) => (
           <Skeleton key={index} className="h-8 w-20 lg:w-full" />
         ))}
       </div>

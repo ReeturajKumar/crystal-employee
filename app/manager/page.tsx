@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { ChartCard } from "@/app/manager/chart-card";
 import { DASHBOARD_CRUMB } from "@/app/manager/crumbs";
@@ -14,8 +13,8 @@ import {
   TeamworkSpread,
 } from "@/app/manager/team-charts";
 import { TrendChart } from "@/app/manager/trend-chart";
+import { WriteReviewDialog } from "@/app/manager/write-review-dialog";
 import { Breadcrumb } from "@/components/breadcrumb";
-import { Icon } from "@/components/icon";
 import { getLevel, LEVELS } from "@/lib/levels";
 import { formatMonth } from "@/lib/months";
 import type { Review } from "@/lib/reviews";
@@ -69,13 +68,7 @@ async function Dashboard({ searchParams }: Pick<PageProps<"/manager">, "searchPa
             />
           )}
           {pending.length > 0 && (
-            <Link
-              href={`/manager/${pending[0].id}`}
-              className="flex h-9 items-center gap-2 rounded-lg bg-black px-4 text-sm font-medium text-white hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-            >
-              <Icon name="plus" className="size-4" />
-              Write review
-            </Link>
+            <WriteReviewDialog month={currentMonth} pending={pending} />
           )}
         </div>
       </div>
